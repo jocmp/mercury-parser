@@ -1,9 +1,16 @@
-// this is a shim for the browser build;
-// iconv-lite doubles build size, and we
-// don't need it for already rendered text
-const iconv = {
-  encodingExists: () => false,
-  decode: s => s,
-};
+// this is a shim for the browser build; iconv-lite doubles build size, and
+// the browser's built-in TextDecoder already handles the charsets pages use.
+function encodingExists(label) {
+  try {
+    new TextDecoder(label);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
-export default iconv;
+function decode(content, encoding) {
+  return new TextDecoder(encoding).decode(content);
+}
+
+export default { encodingExists, decode };

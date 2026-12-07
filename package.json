@@ -82,23 +82,17 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
-    "browser-request": "github:postlight/browser-request#feat-add-headers-to-response",
     "cheerio": "^1.1.2",
     "dayjs": "^1.11.19",
     "difflib": "github:postlight/difflib.js",
     "iconv-lite": "0.7.3",
-    "postman-request": "^2.88.1-postman.31",
     "string-direction": "^0.1.2",
     "turndown": "^7.1.1",
     "wuzzy": "^0.1.4",
     "yargs-parser": "^22.0.0"
   },
-  "bundleDependencies": [
-    "browser-request"
-  ],
   "browser": {
     "main": "./dist/mercury.web.js",
-    "postman-request": "browser-request",
     "iconv-lite": "./src/shims/iconv-lite"
   },
   "overrides": {

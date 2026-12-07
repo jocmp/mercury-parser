@@ -86,7 +86,7 @@ Usage:\n\
     });
     console.log(JSON.stringify(result, null, 2));
   } catch (e) {
-    if (e.message === 'ETIMEDOUT') {
+    if (e.code === 'ETIMEDOUT') {
       console.error(
         '\nMercury Parser encountered a timeout trying to load that resource.'
       );
